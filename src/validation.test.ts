@@ -79,6 +79,15 @@ describe('checkAvailability', () => {
     expect(result.available).toBe(false);
   });
 
+  it('T07b: 720-841 => shows requested 121-minute duration and 120-minute limit in feedback', () => {
+    const room = makeRoom();
+    const result = checkAvailability(room, 720, 841, NOW);
+    expect(result.available).toBe(false);
+    expect(result.reason).toContain('Booking duration cannot exceed 120 minutes');
+    expect(result.reason).toContain('requested 121 minutes');
+    expect(result.reason).toContain('at most 120 minutes');
+  });
+
   // AC4: overlaps and allowed touching endpoints
   it('T08: 570-600 => true (ends exactly at the start of the existing booking)', () => {
     const room = makeRoom();
