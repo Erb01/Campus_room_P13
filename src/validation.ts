@@ -41,10 +41,11 @@ export function checkAvailability(
     };
   }
 
-  if (end - start > MAX_DURATION) {
+  const duration = end - start;
+  if (duration > MAX_DURATION) {
     return {
       available: false,
-      reason: `Booking duration cannot exceed ${MAX_DURATION} minutes. Exactly ${MAX_DURATION} minutes is allowed.`,
+      reason: `Booking duration cannot exceed ${MAX_DURATION} minutes (requested ${duration} minutes). Please choose a slot of at most ${MAX_DURATION} minutes.`,
     };
   }
 
